@@ -1,0 +1,40 @@
+{
+  "name": "github-workflows",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc && node /dist/main.js",
+    "test": "tsx --test src/**/*.spec.ts",
+    "lint": "pnpm exec eslint --ext .ts src",
+    "coverage": "c8 --all --include='src/**/*.ts' --exclude='src/main.ts' --lines=${COVERAGE_LINES:-0} --exclude='src/**/*.spec.ts' --reporter=text --reporter=lcov tsx --test 'src/**/*.spec.ts'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.26.0",
+  "type": "module",
+  "dependencies": {
+    "@fastify/type-provider-typebox": "^6.3.0",
+    "fastify": "^5.12.8",
+    "typebox": "^1.4.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "c8": "^12.0.0",
+    "eslint": "^10.16.0",
+    "jiti": "^2.7.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

@@ -1,0 +1,41 @@
+name: CI
+on:
+  workflow_dispatch:
+    inputs:
+      run_tests:
+        description: "ejecutar test"
+        required: true
+        type: boolean
+      coverage:
+        description: "cobertura minima"
+        required: false
+        type: number
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: download code
+        uses: actions/checkout@v4
+      - name: node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.26.0
+      - name: install
+        run: pnpm i
+      - name: tests
+        if: ${{inputs.run_tests}}
+        run: pnpm test
+      - name: coverage
+        env:
+          COVERAGE_LINES: ${{inputs.coverage}}
+        run: pnpm coverage
+
+      - name: lint
+        run: pnpm lint
+      - name: build
+        run: pnpm build
